@@ -51,7 +51,7 @@ Pre-configured with tailored Gemini search hints. Any Yahoo Finance `.NS` / `.BO
 | Property | Value |
 |----------|-------|
 | `GEMINI_API_KEY` | Get from [aistudio.google.com](https://aistudio.google.com) |
-| `GEMINI_MODEL` | `gemini-2.0-flash` *(or newer — must support Google Search grounding)* |
+| `GEMINI_MODEL` | `gemini-3.5-flash` *(or newer — must support Google Search grounding; this is the script's default)* |
 | `MY_EMAIL` | Your personal Gmail address |
 | `SENDER_EMAIL` | Gmail address that sends the alerts — can be the same as `MY_EMAIL`, or a dedicated alias |
 | `BCC_EMAILS` | Comma-separated CC addresses *(optional)* |
