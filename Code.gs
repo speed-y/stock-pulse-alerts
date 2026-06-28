@@ -5,7 +5,7 @@
 // ================================================================
 // SETUP — Apps Script > Project Settings > Script Properties:
 //   GEMINI_API_KEY                → aistudio.google.com
-//   GEMINI_MODEL                  → model ID (default: gemini-3.5-flash)
+//   GEMINI_MODEL                  → model ID (default: gemini-2.5-flash)
 //   GROQ_API_KEY                  → console.groq.com  (fallback when Gemini fails)
 //   GROQ_MODEL                    → model ID (default: llama-3.3-70b-versatile)
 //   MY_EMAIL                      → your personal Gmail (tracks your replies)
@@ -117,7 +117,7 @@ function isTradingDay() {
 }
 
 function sendTickerAlert(symbol, props) {
-  const GEMINI_MODEL = props.getProperty('GEMINI_MODEL') || 'gemini-3.5-flash';
+  const GEMINI_MODEL = props.getProperty('GEMINI_MODEL') || 'gemini-2.5-flash';
   const GEMINI       = props.getProperty('GEMINI_API_KEY');
   const MY_EMAIL     = props.getProperty('MY_EMAIL');
   const BCC_EMAILS   = props.getProperty('BCC_EMAILS') || '';
@@ -176,7 +176,7 @@ function sendTickerAlert(symbol, props) {
   if (GEMINI) {
     try {
       const resp = UrlFetchApp.fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI}`,
+        `https://generativelanguage.googleapis.com/v1/models/${GEMINI_MODEL}:generateContent?key=${GEMINI}`,
         {
           method      : 'post',
           contentType : 'application/json',
