@@ -1,13 +1,13 @@
 // ================================================================
 // Stock Pulse — NSE ETF Daily Alert System
 // Uses: Yahoo Finance + Gemini Flash (Search-grounded) + Gmail
-//       Falls back to Groq (llama-3.3-70b) when Gemini is unavailable.
+//       Falls back to Groq (gpt-oss-120b) when Gemini is unavailable.
 // ================================================================
 // SETUP — Apps Script > Project Settings > Script Properties:
 //   GEMINI_API_KEY                → aistudio.google.com
 //   GEMINI_MODEL                  → model ID (default: gemini-3.5-flash)
 //   GROQ_API_KEY                  → console.groq.com  (fallback when Gemini fails)
-//   GROQ_MODEL                    → model ID (default: llama-3.3-70b-versatile)
+//   GROQ_MODEL                    → model ID (default: openai/gpt-oss-120b)
 //   MY_EMAIL                      → your personal Gmail (tracks your replies)
 //   BCC_EMAILS                    → comma-separated (optional)
 //   SENDER_EMAIL                  → Gmail address that sends the alerts (can be same as MY_EMAIL)
@@ -205,7 +205,7 @@ function sendTickerAlert(symbol, props) {
   // ── 3b. Groq fallback ─────────────────────────────────────────
   if (!aiText) {
     const GROQ_KEY   = props.getProperty('GROQ_API_KEY');
-    const GROQ_MODEL = props.getProperty('GROQ_MODEL') || 'llama-3.3-70b-versatile';
+    const GROQ_MODEL = props.getProperty('GROQ_MODEL') || 'openai/gpt-oss-120b';
     if (!GROQ_KEY) {
       sendError(
         `Gemini unavailable${geminiError ? ': ' + geminiError : ''} and no GROQ_API_KEY is set.\n` +
