@@ -51,7 +51,9 @@ Pre-configured with tailored Gemini search hints. Any Yahoo Finance `.NS` / `.BO
 | Property | Value |
 |----------|-------|
 | `GEMINI_API_KEY` | Get from [aistudio.google.com](https://aistudio.google.com) |
-| `GEMINI_MODEL` | `gemini-2.0-flash` *(or newer — must support Google Search grounding)* |
+| `GEMINI_MODEL` | `gemini-3.6-flash` *(or newer — must support Google Search grounding)* |
+| `GROQ_API_KEY` | Get from [console.groq.com](https://console.groq.com) *(optional fallback used when Gemini fails)* |
+| `GROQ_MODEL` | `openai/gpt-oss-120b` *(optional, defaults to this when `GROQ_API_KEY` is set)* |
 | `MY_EMAIL` | Your personal Gmail address |
 | `SENDER_EMAIL` | Gmail address that sends the alerts — can be the same as `MY_EMAIL`, or a dedicated alias |
 | `BCC_EMAILS` | Comma-separated CC addresses *(optional)* |
